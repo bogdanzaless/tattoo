@@ -1,0 +1,58 @@
+/* Desktop accessories live behind the Finder, not inside the portfolio. */
+.desktop-widgets{display:none}
+:root:lang(ru) .desktop-widgets [lang="en"],
+:root:lang(en) .desktop-widgets [lang="ru"]{display:none}
+
+@media (min-width:769px){
+  body:has(#finderWindow.hidden) .desktop-widgets{display:block}
+  .desktop-widgets{
+    position:fixed;
+    inset-inline:clamp(18px,1.7vw,34px);
+    inset-block-start:clamp(22px,5vh,52px);
+    pointer-events:none;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  }
+  .desktop-note,.desktop-map{position:absolute;box-shadow:0 1px 0 #ffffff70 inset,0 10px 26px #09101838}
+  .desktop-note{
+    inset-inline-start:0;width:13rem;padding:.95rem 1rem .8rem;border-radius:8px;
+    background:linear-gradient(165deg,#fff4ae,#f3df87);color:#302914;
+    font-size:.8125rem;line-height:1.45;pointer-events:auto;
+  }
+  .desktop-note h2{font-size:1rem;line-height:1.2;letter-spacing:-.02em;font-weight:700;margin:0 0 .55rem}
+  .desktop-note p{margin:0 0 .4rem;text-wrap:pretty}
+  .desktop-note a{
+    display:inline-flex;align-items:center;gap:.32em;min-height:2rem;color:inherit;
+    text-decoration:underline;text-underline-offset:.18em;text-decoration-color:#796625;font-weight:650;
+    border-radius:4px;
+  }
+  .desktop-note a:hover{color:#54430b;text-decoration-thickness:2px}
+  .desktop-note a:active{opacity:.76}
+  .desktop-note a:focus-visible{outline:2px solid #3c300a;outline-offset:3px}
+  .desktop-map{
+    inset-inline-end:0;width:10.25rem;aspect-ratio:1;border-radius:22px;overflow:hidden;
+    margin:0;background:#edf0e7;color:#253028;isolation:isolate;
+  }
+  .desktop-map img{display:block;width:100%;height:100%;object-fit:cover}
+  .desktop-map figcaption{
+    position:absolute;inset-inline:.7rem;inset-block-end:.65rem;
+    display:grid;gap:.08rem;width:max-content;max-width:calc(100% - 1.4rem);
+    padding:.28rem .46rem;border-radius:6px;background:#f7faf3;color:#263229;
+    font-size:.75rem;line-height:1.2;font-weight:700;
+  }
+  .desktop-map figcaption small{font-size:.625rem;font-weight:550;color:#435147}
+  .dark .desktop-note{background:linear-gradient(165deg,#f7e9a1,#ebd67e)}
+  .dark .desktop-map img{filter:brightness(.93) saturate(.88)}
+  /* The closed Finder icon no longer blankets the clickable note. */
+  #closedOverlay{inset:50% auto auto 50%;width:9rem;height:7rem;transform:translate(-50%,-50%);border-radius:14px}
+  #closedOverlay:focus-visible{outline:2px solid #6f9dff;outline-offset:3px}
+}
+
+@media (min-width:1536px) and (min-height:480px){
+  body:not(.is-fullscreen) .desktop-widgets{display:block}
+  .finder-window:not(.fullscreen){width:min(1280px,calc(100vw - 32rem))}
+}
+
+@media (prefers-contrast:more){
+  .desktop-note{outline:1px solid #6b5718}
+  .desktop-map figcaption{outline:1px solid #435147}
+}
